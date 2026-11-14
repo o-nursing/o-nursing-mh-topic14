@@ -1,2 +1,360 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Loading</title></head><body>Loading</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>O.Nursing — بنك أسئلة الموضوع الرابع عشر: اضطرابات القلق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burg:#7C2D3E; --burg-d:#5C1F2D; --gold:#C9A227; --gold-l:#F5ECD7;
+  --cream:#FBF7F0; --warm:#F9EFEA; --ink:#2b2b2b; --mut:#8a7a72;
+  --green:#2e7d4f; --green-bg:#e6f4ec; --red:#b3261e; --red-bg:#fdecea;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; background:var(--cream); color:var(--ink); min-height:100vh;}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px 40px; width:100%;}
+/* header */
+header{padding:20px 0 8px; text-align:center;}
+.brand{font-family:'Great Vibes',cursive; font-size:34px; color:var(--burg); line-height:1;}
+.brand .dot{color:#FF8A5F;}
+.brand .star{color:var(--gold); font-size:20px; vertical-align:middle;}
+.sub{font-size:13px; color:var(--mut); margin-top:4px;}
+.rule{height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:12px auto 0; max-width:420px;}
+/* cards */
+.card{background:#fff; border:1px solid #ead9c9; border-radius:16px; padding:20px; margin-top:16px; box-shadow:0 2px 10px rgba(124,45,62,.06);}
+h1{font-size:21px; color:var(--burg); line-height:1.5;}
+h1 .en{font-size:15px; color:var(--mut); display:block; font-weight:500;}
+.meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.pill{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:20px; padding:4px 12px; font-size:13px; font-weight:700;}
+.pill.soft{background:var(--warm); border-color:#e5c9c0;}
+/* level filter */
+.levels{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.lvl{border:1.5px solid var(--gold); background:#fff; color:var(--burg); border-radius:20px; padding:7px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+.lvl.on{background:var(--burg); color:#fff; border-color:var(--burg);}
+.btn{display:block; width:100%; background:var(--burg); color:#fff; border:none; border-radius:12px; padding:14px; font-size:17px; font-weight:800; cursor:pointer; font-family:inherit; margin-top:16px;}
+.btn:hover{background:var(--burg-d);}
+.btn.ghost{background:#fff; color:var(--burg); border:1.5px solid var(--burg); margin-top:10px;}
+.btn:disabled{opacity:.5; cursor:default;}
+.small{font-size:13px; color:var(--mut); text-align:center; margin-top:10px; line-height:1.7;}
+/* quiz */
+.prog{height:8px; background:#eee; border-radius:8px; overflow:hidden; margin-top:16px;}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--burg)); width:0%; transition:width .3s;}
+.qtop{display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:13px; color:var(--mut); font-weight:700;}
+.badge{font-size:12px; font-weight:800; border-radius:12px; padding:3px 10px;}
+.badge.easy{background:#e6f4ec; color:var(--green);}
+.badge.med{background:#fdf3d7; color:#8a6d00;}
+.badge.hard{background:#fdecea; color:var(--red);}
+.q{font-size:18px; font-weight:700; line-height:1.8; margin-top:12px; direction:ltr; text-align:left;}
+.q .ar-note{font-size:14px; color:var(--mut); font-weight:500; direction:rtl; text-align:right; display:block; margin-top:4px;}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.opt{border:1.5px solid #e5d5c8; background:#fff; border-radius:12px; padding:12px 14px; font-size:16px; cursor:pointer; text-align:left; direction:ltr; font-family:inherit; line-height:1.5;}
+.opt:hover{border-color:var(--gold);}
+.opt.correct{border-color:var(--green); background:var(--green-bg);}
+.opt.wrong{border-color:var(--red); background:var(--red-bg);}
+.opt:disabled{cursor:default;}
+.tf{display:flex; gap:10px; margin-top:14px;}
+.tf .opt{flex:1; text-align:center; font-weight:800; font-size:17px;}
+.hintbtn{background:var(--gold-l); color:var(--burg-d); border:1px solid var(--gold); border-radius:10px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:14px;}
+.hint{display:none; background:#fffbe6; border:1px dashed var(--gold); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.8;}
+.hint.show{display:block;}
+.explain{display:none; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9;}
+.explain.show{display:block;}
+.explain.ok{background:var(--green-bg); border:1px solid var(--green);}
+.explain.no{background:var(--red-bg); border:1px solid var(--red);}
+.explain b{color:var(--burg);}
+.model{display:none; background:var(--warm); border:1px solid #e5c9c0; border-radius:10px; padding:12px 14px; margin-top:12px; font-size:14.5px; line-height:1.9; white-space:pre-line;}
+.model.show{display:block;}
+textarea{width:100%; min-height:90px; border:1.5px solid #e5d5c8; border-radius:12px; padding:12px; font-family:inherit; font-size:15px; margin-top:14px; direction:ltr;}
+/* results */
+.score-ring{width:150px; height:150px; margin:10px auto; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .pct{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; color:var(--burg);}
+.res-line{text-align:center; font-size:16px; line-height:2;}
+.res-line b{color:var(--burg);}
+table.res{width:100%; border-collapse:collapse; margin-top:12px; font-size:14px;}
+table.res td, table.res th{border:1px solid #ead9c9; padding:8px; text-align:center;}
+table.res th{background:var(--burg); color:#fff;}
+.hidden{display:none !important;}
+footer{text-align:center; font-size:12px; color:var(--mut); margin-top:26px; line-height:1.8;}
+/* O.Nursing — QR-only: no copying, no printing */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+textarea{ -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text; }
+#print-note{ display:none; }
+@media print{ body *{ display:none !important; } #print-note{ display:block !important; text-align:center; font-size:16px; font-weight:700; color:#7c2d3e; margin-top:40%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="star">✦</span> O<span class="dot">.</span>Nursing <span class="star">✦</span></div>
+    <div class="sub">بنك أسئلة — الترم الثاني • تمريض الصحة النفسية</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="card">
+    <h1>الموضوع الرابع عشر: اضطرابات القلق<span class="en">Topic 14 — Anxiety Disorders</span></h1>
+    <div class="meta">
+      <span class="pill">40 سؤال</span>
+      <span class="pill soft">اختيار من متعدد + صح وخطأ + مقالي</span>
+      <span class="pill soft">متدرجة: سهل ← متوسط ← صعب</span>
+    </div>
+    <p style="margin-top:12px; font-size:14.5px; line-height:1.9;">أسئلة إضافية شاملة كل أفكار الموضوع: التعريف، الأنواع الأربعة بالأرقام (3 أسابيع، 3 نوبات، شهر)، الأعراض المعرفية والسلوكية والجسدية، عوامل الخطر، والعلاج — مع <b>تلميح</b> لكل سؤال وشرح بعد الإجابة.</p>
+    <div class="levels" id="levels">
+      <button class="lvl on" data-lvl="all">الكل (40)</button>
+      <button class="lvl" data-lvl="easy">سهل (15)</button>
+      <button class="lvl" data-lvl="med">متوسط (15)</button>
+      <button class="lvl" data-lvl="hard">صعب (10)</button>
+    </div>
+    <button class="btn" id="btn-start">ابدأ الأسئلة ←</button>
+    <button class="btn ghost hidden" id="btn-resume">كمّل من حيث توقفت</button>
+    <div class="small" id="home-stats"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="prog"><i id="prog-fill"></i></div>
+    <div class="qtop"><span id="q-count"></span><span id="q-badge"></span><span id="q-score"></span></div>
+    <div class="q" id="q-stem"></div>
+    <div id="q-body"></div>
+    <button class="hintbtn" id="btn-hint">💡 تلميح</button>
+    <div class="hint" id="q-hint"></div>
+    <div class="explain" id="q-explain"></div>
+    <div class="model" id="q-model"></div>
+    <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    <button class="btn hidden" id="btn-finish">عرض النتيجة</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="card hidden" style="text-align:center;">
+    <h1>النتيجة</h1>
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="65" fill="none" stroke="#eee" stroke-width="10"/>
+        <circle id="ring-fg" cx="75" cy="75" r="65" fill="none" stroke="#7C2D3E" stroke-width="10" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+      </svg>
+      <div class="pct" id="res-pct">0%</div>
+    </div>
+    <div class="res-line" id="res-line"></div>
+    <table class="res" id="res-table"></table>
+    <button class="btn" id="btn-retry">إعادة الأسئلة</button>
+    <button class="btn ghost" id="btn-home">رجوع للموضوع الرابع عشر</button>
+  </div>
+
+  <footer>O.Nursing • Dr: Abdullah Shawky<br>الأسئلة من محتوى المحاضرة وأسئلة امتحانات دبلوم المعاهد الفنية الصحية<br><b style="color:#7c2d3e;">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</b></footer>
+  <div id="print-note">الأسئلة خاصة بـ O.Nursing — ممنوع النسخ والنقل</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"id": 1, "level": "easy", "type": "mcq", "q": "Anxiety is defined as persistent and enduring feelings of:", "options": ["Happiness and excitement.", "Dread, apprehension or uneasiness.", "Anger and aggression.", "Sadness and emptiness."], "correct": 1, "hint": "Three words: dread, apprehension, uneasiness.", "explain": "Anxiety is <b>persistent and enduring feelings of dread, apprehension or uneasiness</b> even when there is no recognizable danger."},
+  {"id": 2, "level": "easy", "type": "mcq", "q": "Anxiety disorders involve these feelings even when:", "options": ["There is a real danger.", "There is no recognizable danger.", "The person is asleep.", "The person is exercising."], "correct": 1, "hint": "The fear stays even with no danger in sight.", "explain": "The feelings persist <b>even when there is no recognizable danger</b> — that is what makes it a disorder, not normal worry."},
+  {"id": 3, "level": "easy", "type": "mcq", "q": "Generalized Anxiety Disorder (GAD) is a generalized and persistent anxiety lasting at least longer than:", "options": ["1 week.", "3 weeks.", "1 month.", "3 months."], "correct": 1, "hint": "Three weeks is the GAD number.", "explain": "<b>GAD</b> is a generalized and persistent anxiety lasting <b>at least longer than 3 weeks</b>."},
+  {"id": 4, "level": "easy", "type": "mcq", "q": "Panic Disorder is defined by a minimum of:", "options": ["One panic attack.", "Two panic attacks over a month.", "Three panic attacks over a 3-week period.", "Five panic attacks over a year."], "correct": 2, "hint": "Three attacks in three weeks.", "explain": "<b>Panic Disorder</b> means recurrent and severe panic attacks that occur unpredictably — <b>a minimum of three panic attacks over a 3-week period</b>."},
+  {"id": 5, "level": "easy", "type": "mcq", "q": "A phobia is a fear that can become panic in:", "options": ["Any situation at all.", "Specific situations, such as certain places, objects, animals, at heights, and in closed or open spaces.", "Sleep only.", "Childhood only."], "correct": 1, "hint": "Phobia = fear tied to specific situations.", "explain": "A <b>phobia</b> is a fear that can become panic in <b>specific situations</b>, such as certain places, objects, animals, at heights, and in closed or open spaces."},
+  {"id": 6, "level": "easy", "type": "mcq", "q": "In PTSD, the symptoms must have lasted for:", "options": ["More than 1 week.", "More than 3 weeks.", "More than 1 month.", "More than 1 year."], "correct": 2, "hint": "More than one month.", "explain": "In <b>PTSD</b>, the symptoms must have lasted for <b>more than 1 month</b>."},
+  {"id": 7, "level": "easy", "type": "mcq", "q": "Which of the following is a cognitive symptom of anxiety?", "options": ["Palpitations.", "Hot flushes.", "Fear and worry.", "Physical tension."], "correct": 2, "hint": "Fear and worry happen in the mind.", "explain": "<b>Fear and worry</b> are cognitive symptoms. Palpitations, hot flushes and physical tension are physical symptoms."},
+  {"id": 8, "level": "easy", "type": "mcq", "q": "Which of the following is a physical symptom of anxiety?", "options": ["Poor concentration.", "Ruminating thoughts.", "Palpitations.", "Increased vigilance."], "correct": 2, "hint": "The heart racing is physical.", "explain": "<b>Palpitations</b> are a physical symptom of anxiety."},
+  {"id": 9, "level": "easy", "type": "mcq", "q": "Which of the following is a behavioral symptom of anxiety?", "options": ["Outbursts of anger.", "Hot flushes.", "Abdominal discomfort.", "Poor concentration."], "correct": 0, "hint": "Anger outbursts are behaviour.", "explain": "<b>Outbursts of anger</b> are among the behavioral symptoms. Hot flushes and abdominal discomfort are physical; poor concentration is cognitive."},
+  {"id": 10, "level": "easy", "type": "mcq", "q": "Anxiety disorders are more common in:", "options": ["Men.", "Women.", "Older adults only.", "Children only."], "correct": 1, "hint": "More common in women.", "explain": "Gender — anxiety disorders are <b>more common in women</b>."},
+  {"id": 11, "level": "easy", "type": "mcq", "q": "Which medication class is recommended in the management of anxiety disorders?", "options": ["Antibiotics.", "Selective serotonin reuptake inhibitors (SSRIs).", "Antihistamines.", "Insulin."], "correct": 1, "hint": "SSRIs are the named medication.", "explain": "Treatment guidelines recommend <b>medication such as selective serotonin reuptake inhibitors (SSRIs)</b>."},
+  {"id": 12, "level": "easy", "type": "mcq", "q": "Which therapy is recommended for anxiety disorders?", "options": ["Cognitive behavioral therapy.", "Surgery.", "Acupuncture.", "Dialysis."], "correct": 0, "hint": "CBT leads the guidelines list.", "explain": "Treatment guidelines recommend <b>cognitive behavioral therapy</b>, behavioral therapy, SSRIs, interpersonal therapy, group therapy, psychodynamic therapy and mindfulness approaches."},
+  {"id": 13, "level": "easy", "type": "mcq", "q": "Which of the following is a recommended approach for managing anxiety?", "options": ["Breathing and relaxation exercises.", "Avoiding all exercise.", "Drinking more caffeine.", "Staying alone always."], "correct": 0, "hint": "Breathing and relaxation are on the list.", "explain": "<b>Breathing and relaxation exercises</b> are among the recommended approaches, along with guided self-help and challenging negative thoughts."},
+  {"id": 14, "level": "easy", "type": "tf", "q": "Anxiety disorders involve feelings of dread and uneasiness even when there is no recognizable danger.", "correct": true, "hint": "That is the definition itself.", "explain": "TRUE — persistent and enduring feelings of <b>dread, apprehension or uneasiness even when there is no recognizable danger</b>."},
+  {"id": 15, "level": "easy", "type": "tf", "q": "Drug misuse can heighten anxiety states.", "correct": true, "hint": "Drugs make anxiety worse, not better.", "explain": "TRUE — <b>drug misuse can heighten anxiety states</b>."},
+  {"id": 16, "level": "med", "type": "mcq", "q": "Panic attacks in Panic Disorder occur:", "options": ["Predictably at the same time every day.", "Unpredictably.", "Only during sleep.", "Only in childhood."], "correct": 1, "hint": "They come without warning.", "explain": "Panic Disorder means recurrent and severe panic attacks that occur <b>unpredictably</b>."},
+  {"id": 17, "level": "med", "type": "mcq", "q": "In PTSD, the individual may have:", "options": ["Difficulty sleeping, irritability and difficulty concentrating.", "Only physical symptoms.", "No symptoms at all.", "Only happy memories."], "correct": 0, "hint": "Sleep, irritability, concentration — the PTSD trio.", "explain": "In <b>PTSD</b>, the individual may have <b>difficulty sleeping, feel irritable and may also have difficulty concentrating</b>."},
+  {"id": 18, "level": "med", "type": "mcq", "q": "A fearful response to threatening and/or catastrophic events that leads to avoiding certain situations describes:", "options": ["Generalized Anxiety Disorder.", "Panic Disorder.", "Phobia.", "Post-Traumatic Stress Disorder (PTSD)."], "correct": 3, "hint": "A response to a threatening event = PTSD.", "explain": "<b>PTSD</b> is a fearful response to <b>threatening and/or catastrophic events</b>, leading to avoiding certain situations."},
+  {"id": 19, "level": "med", "type": "mcq", "q": "Which of the following is a risk factor for anxiety disorders?", "options": ["Family history.", "Living alone.", "High income.", "Regular exercise."], "correct": 0, "hint": "It runs in the family.", "explain": "<b>Family history</b> is a risk factor for anxiety disorders."},
+  {"id": 20, "level": "med", "type": "mcq", "q": "Anxiety disorders are more common in:", "options": ["Older adults only.", "Younger and middle-aged adults.", "Infants.", "Retired people only."], "correct": 1, "hint": "Younger and middle-aged adults.", "explain": "Age — anxiety is <b>more common in younger and middle-aged adults</b>."},
+  {"id": 21, "level": "med", "type": "mcq", "q": "Which life event is listed as a risk factor for anxiety disorders?", "options": ["Childhood abuse.", "Winning a prize.", "Going on holiday.", "Getting a promotion."], "correct": 0, "hint": "Childhood abuse is on the list.", "explain": "Life events such as <b>childhood abuse</b>, loss of employment, parental loss, excessive demands or high expectations are risk factors."},
+  {"id": 22, "level": "med", "type": "mcq", "q": "Which of the following is a physical symptom of anxiety?", "options": ["Abdominal discomfort and nausea.", "Ruminating thoughts.", "Increased vigilance.", "Poor concentration."], "correct": 0, "hint": "Stomach discomfort and nausea are physical.", "explain": "<b>Abdominal discomfort and nausea</b> are physical symptoms of anxiety."},
+  {"id": 23, "level": "med", "type": "mcq", "q": "Hot flushes in anxiety are:", "options": ["A cognitive symptom.", "A physical symptom.", "A behavioral symptom.", "Not a symptom of anxiety."], "correct": 1, "hint": "Hot flushes are felt in the body.", "explain": "<b>Hot flushes</b> are a physical symptom of anxiety."},
+  {"id": 24, "level": "med", "type": "mcq", "q": "Increased vigilance in anxiety means:", "options": ["Being extra watchful for danger.", "Sleeping too much.", "Forgetting things.", "Feeling relaxed."], "correct": 0, "hint": "Vigilance = watching out, on alert.", "explain": "<b>Increased vigilance</b> — being extra watchful and on alert — is a cognitive symptom of anxiety."},
+  {"id": 25, "level": "med", "type": "mcq", "q": "Which therapy involves identifying, challenging and replacing negative thoughts?", "options": ["It is listed among the recommended approaches for anxiety.", "It is a type of surgery.", "It is a medication.", "It is a risk factor."], "correct": 0, "hint": "A core anxiety skill: catch the thought, challenge it, replace it.", "explain": "<b>Identifying, challenging and replacing negative thoughts</b> is one of the recommended approaches for managing anxiety."},
+  {"id": 26, "level": "med", "type": "mcq", "q": "Graded exposure and response prevention is:", "options": ["A recommended approach for anxiety.", "A risk factor for anxiety.", "A symptom of anxiety.", "A type of phobia."], "correct": 0, "hint": "Facing feared situations step by step.", "explain": "<b>Graded exposure and response prevention</b> is a recommended approach: facing feared situations gradually instead of avoiding them."},
+  {"id": 27, "level": "med", "type": "mcq", "q": "Which of the following is a recommended approach for anxiety?", "options": ["Guided self-help.", "Avoiding all social contact.", "Ignoring the symptoms.", "Stopping all treatment."], "correct": 0, "hint": "Guided self-help is on the list.", "explain": "<b>Guided self-help</b> is a recommended approach for managing anxiety."},
+  {"id": 28, "level": "med", "type": "mcq", "q": "Mindfulness approaches are recommended for:", "options": ["Anxiety disorders.", "Broken bones.", "Diabetes only.", "Hearing loss."], "correct": 0, "hint": "Mindfulness is on the anxiety guidelines list.", "explain": "<b>Mindfulness approaches</b> are among the treatments recommended by the guidelines for anxiety disorders."},
+  {"id": 29, "level": "med", "type": "mcq", "q": "Ruminating thoughts and compulsions are:", "options": ["Physical symptoms.", "Cognitive symptoms.", "Risk factors.", "Treatments."], "correct": 1, "hint": "Repeated thoughts happen in the mind.", "explain": "<b>Ruminating thoughts and compulsions</b> are cognitive symptoms of anxiety."},
+  {"id": 30, "level": "med", "type": "mcq", "q": "Which of the following is TRUE about the management of anxiety?", "options": ["Group therapy and psychodynamic therapy are both recommended.", "Only medication is recommended.", "No therapy is recommended.", "Only surgery is recommended."], "correct": 0, "hint": "Both are on the guidelines list.", "explain": "Treatment guidelines recommend <b>group therapy</b> and <b>psychodynamic therapy</b>, alongside CBT, behavioral therapy, SSRIs, interpersonal therapy and mindfulness."},
+  {"id": 31, "level": "hard", "type": "mcq", "q": "When assessing a patient with anxiety, the nurse's questions should be:", "options": ["Avoided until the anxiety is gone.", "Open-ended.", "Postponed until the patient volunteers information.", "Specific and direct."], "correct": 1, "hint": "Open questions let the anxious patient talk freely.", "explain": "When assessing a patient with anxiety, the nurse's questions should be <b>open-ended</b>. (Book's own question, Topic 14.)"},
+  {"id": 32, "level": "hard", "type": "mcq", "q": "A patient tells the nurse she cannot stop worrying about her appearance. The nurse identifies this as indicative of:", "options": ["Acute stress disorder.", "Generalized anxiety disorder.", "Panic disorder.", "Obsessive-compulsive disorder."], "correct": 1, "hint": "Constant, generalized worrying = GAD.", "explain": "Cannot stop worrying — generalized, persistent worry — is indicative of <b>generalized anxiety disorder</b>. (Book's own question, Topic 14.)"},
+  {"id": 33, "level": "hard", "type": "mcq", "q": "The best goal for a patient learning a relaxation technique is that the patient will:", "options": ["Confront the source of anxiety directly.", "Experience anxiety without feeling overwhelmed.", "Report no episodes of anxiety.", "Suppress anxious feelings."], "correct": 1, "hint": "The goal is coping, not zero anxiety.", "explain": "The best goal is that the patient will <b>experience anxiety without feeling overwhelmed</b>. (Book's own question, Topic 14.)"},
+  {"id": 34, "level": "hard", "type": "mcq", "q": "Which class of medications used for panic disorder is considered the safest because of low incidence of side effects and lack of physiologic dependence?", "options": ["Benzodiazepines.", "Tricyclics.", "Monoamine oxidase inhibitors.", "Selective serotonin reuptake inhibitors."], "correct": 3, "hint": "SSRIs: fewer side effects, no physiologic dependence.", "explain": "<b>Selective serotonin reuptake inhibitors (SSRIs)</b> are considered the safest of the four classes. (Book's own question, Topic 14.)"},
+  {"id": 35, "level": "hard", "type": "mcq", "q": "Which is the best intervention for a patient having a panic attack?", "options": ["Involve the patient in a physical activity.", "Offer a distraction such as music.", "Remain with the patient.", "Teach the patient a relaxation technique."], "correct": 2, "hint": "Stay with the patient — presence first, teaching later.", "explain": "The best intervention is to <b>remain with the patient</b>. (Book's own question, Topic 14.)"},
+  {"id": 36, "level": "hard", "type": "mcq", "q": "A patient with generalized anxiety disorder says “I have learned that the best thing I can do is to forget my worries.” How would the nurse evaluate this statement?", "options": ["The patient is developing insight.", "The patient's coping skills have improved.", "The patient needs encouragement to verbalize feelings.", "The patient's treatment has been successful."], "correct": 2, "hint": "Forgetting worries is avoidance — the patient needs to talk about feelings.", "explain": "The patient <b>needs encouragement to verbalize feelings</b> — forgetting worries is avoidance, not coping. (Book's own question, Topic 14.)"},
+  {"id": 37, "level": "hard", "type": "mcq", "q": "A patient with anxiety is beginning treatment with lorazepam (Ativan). It is most important for the nurse to assess the patient's:", "options": ["Motivation for treatment.", "Family and social support.", "Use of coping mechanisms.", "Use of alcohol."], "correct": 3, "hint": "Lorazepam + alcohol is dangerous — check alcohol use first.", "explain": "It is most important to assess the patient's <b>use of alcohol</b>. (Book's own question, Topic 14.)"},
+  {"id": 38, "level": "hard", "type": "mcq", "q": "Which duration belongs to GAD?", "options": ["More than 1 month.", "At least longer than 3 weeks.", "Three panic attacks over a 3-week period.", "More than 1 year."], "correct": 1, "hint": "GAD = 3 weeks; PTSD = 1 month; panic = 3 attacks in 3 weeks.", "explain": "<b>GAD</b> lasts <b>at least longer than 3 weeks</b>. More than 1 month is PTSD; three attacks in 3 weeks is panic disorder."},
+  {"id": 39, "level": "hard", "type": "mcq", "q": "A patient has a fear of heights that can become panic. This is:", "options": ["Generalized Anxiety Disorder.", "Panic Disorder.", "Phobia.", "Post-Traumatic Stress Disorder."], "correct": 2, "hint": "Fear in a specific situation (heights) = phobia.", "explain": "A fear that can become panic in <b>specific situations</b> — such as at heights — is a <b>phobia</b>."},
+  {"id": 40, "level": "hard", "type": "written", "q": "Define anxiety disorders and list the four types mentioned in the lecture.", "model": "Persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger.\n1) Generalized Anxiety Disorder (GAD) — generalized and persistent anxiety lasting at least longer than 3 weeks.\n2) Panic Disorder — recurrent and severe panic attacks that occur unpredictably (minimum three panic attacks over a 3-week period).\n3) Phobia — a fear that can become panic in specific situations.\n4) Post-Traumatic Stress Disorder (PTSD) — a fearful response to threatening and/or catastrophic events (symptoms more than 1 month).", "hint": "Definition first, then the four types with their numbers.", "explain": "Anxiety = <b>persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger</b>. Types: <b>GAD</b> (≥3 weeks), <b>Panic Disorder</b> (≥3 attacks in 3 weeks), <b>Phobia</b> (specific situations), <b>PTSD</b> (&gt;1 month)."}
+];
+</script>
+
+<script>
+const LVL = {easy:"سهل", med:"متوسط", hard:"صعب"};
+const LVLCLS = {easy:"easy", med:"med", hard:"hard"};
+const KEY = "onursing_topic14_progress_v1";
+let selectedLvl = "all";
+let queue = [], idx = 0, score = 0, answered = 0, results = [];
+let levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+let locked = false;
+
+function $(id){ return document.getElementById(id); }
+function loadProg(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+
+function refreshHome(){
+  const p = loadProg();
+  const done = p.done || {}, correct = p.correct || {};
+  const n = Object.keys(done).length;
+  const c = Object.keys(correct).length;
+  $("home-stats").textContent = n ? ("تقدّمك: أجبت على " + n + " سؤال من 40 — إجابات صحيحة: " + c + (p.best!=null ? (" • أفضل نتيجة: " + p.best + "%") : "")) : "ابدأ من السهل وتدرّج — كل سؤال معه تلميح وشرح.";
+  $("btn-resume").classList.toggle("hidden", !n || n>=40);
+}
+document.querySelectorAll("#levels .lvl").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#levels .lvl").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); selectedLvl = b.dataset.lvl;
+  });
+});
+$("btn-start").addEventListener("click", ()=>startQuiz(false));
+$("btn-resume").addEventListener("click", ()=>startQuiz(true));
+
+function buildQueue(resume){
+  let pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl);
+  if(resume){
+    const p = loadProg(); const done = p.done || {};
+    pool = pool.filter(q => !done[q.id]);
+    if(!pool.length){ pool = QUESTIONS.filter(q => selectedLvl==="all" || q.level===selectedLvl); }
+  }
+  return pool.slice();
+}
+function startQuiz(resume){
+  queue = buildQueue(resume); idx = 0; score = 0; answered = 0; results = [];
+  levelStats = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  queue.forEach(q=>{ if(q.type!=="written") levelStats[q.level].t++; });
+  $("home").classList.add("hidden"); $("results").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  renderQ();
+}
+function cur(){ return queue[idx]; }
+function renderQ(){
+  const q = cur(); locked = false;
+  $("prog-fill").style.width = (idx/queue.length*100) + "%";
+  $("q-count").textContent = "سؤال " + (idx+1) + " من " + queue.length;
+  $("q-badge").innerHTML = '<span class="badge '+LVLCLS[q.level]+'">'+LVL[q.level]+'</span>';
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  $("q-stem").innerHTML = q.q + (q.ar ? '<span class="ar-note">'+q.ar+'</span>' : "");
+  $("q-hint").classList.remove("show"); $("q-hint").textContent = q.hint || "";
+  $("btn-hint").style.display = q.hint ? "" : "none";
+  const ex = $("q-explain"); ex.classList.remove("show","ok","no"); ex.innerHTML = "";
+  const mo = $("q-model"); mo.classList.remove("show"); mo.textContent = "";
+  $("btn-next").classList.add("hidden"); $("btn-finish").classList.add("hidden");
+  const body = $("q-body"); body.innerHTML = "";
+  if(q.type === "mcq"){
+    const box = document.createElement("div"); box.className = "opts";
+    q.options.forEach((op,i)=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", ()=>answerMcq(i, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "tf"){
+    const box = document.createElement("div"); box.className = "tf";
+    [["True", true], ["False", false]].forEach(([label, val])=>{
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = label;
+      b.addEventListener("click", ()=>answerTf(val, b)); box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else if(q.type === "written"){
+    const ta = document.createElement("textarea"); ta.placeholder = "اكتب إجابتك هنا…";
+    body.appendChild(ta);
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "أظهر الإجابة النموذجية";
+    b.addEventListener("click", ()=>{
+      if(locked) return; locked = true;
+      mo.textContent = q.model; mo.classList.add("show");
+      ex.innerHTML = "<b>الشرح:</b> " + q.explain; ex.classList.add("show","ok");
+      b.disabled = true; showNav();
+    });
+    body.appendChild(b);
+  }
+}
+$("btn-hint").addEventListener("click", ()=>{ $("q-hint").classList.toggle("show"); });
+function markProgress(id, ok){
+  const p = loadProg(); p.done = p.done || {}; p.correct = p.correct || {};
+  p.done[id] = true; if(ok) p.correct[id] = true; saveProg(p);
+}
+function finishAnswer(ok){
+  answered++; if(ok) score++;
+  markProgress(cur().id, ok);
+  results.push({id:cur().id, ok:ok});
+  $("q-score").textContent = "صح: " + score + " / " + answered;
+  showNav();
+}
+function showNav(){
+  if(idx < queue.length-1){ $("btn-next").classList.remove("hidden"); }
+  else { $("btn-finish").classList.remove("hidden"); }
+}
+function answerMcq(i, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (i === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach((el, j)=>{
+    el.disabled = true;
+    if(j === q.correct) el.classList.add("correct");
+    if(j === i && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + q.options[q.correct] + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+function answerTf(val, btn){
+  if(locked) return; locked = true;
+  const q = cur(); const ok = (val === q.correct);
+  document.querySelectorAll("#q-body .opt").forEach(el=>{
+    el.disabled = true;
+    const v = el.textContent === "True";
+    if(v === q.correct) el.classList.add("correct");
+    if(el === btn && !ok) el.classList.add("wrong");
+  });
+  const ex = $("q-explain");
+  ex.innerHTML = (ok ? "<b>✓ إجابة صحيحة.</b> " : "<b>✗ إجابة خاطئة.</b> الصح: <b>" + (q.correct ? "True" : "False") + "</b><br>") + q.explain;
+  ex.classList.add("show", ok ? "ok" : "no");
+  finishAnswer(ok);
+}
+$("btn-next").addEventListener("click", ()=>{ idx++; renderQ(); });
+$("btn-finish").addEventListener("click", showResults);
+function showResults(){
+  $("quiz").classList.add("hidden"); $("results").classList.remove("hidden");
+  const total = results.length || 1;
+  const pct = Math.round(score/total*100);
+  $("res-pct").textContent = pct + "%";
+  const ring = $("ring-fg");
+  ring.style.strokeDashoffset = 408 - (408*pct/100);
+  const p = loadProg(); if(p.best==null || pct > p.best){ p.best = pct; saveProg(p); }
+  let msg = pct>=90 ? "ممتاز! الموضوع ده بقى في جيبك." : pct>=70 ? "كويس جداً — راجع الغلطات وهتبقى ممتاز." : pct>=50 ? "بداية كويسة — راجع الشرح والغلطات وحاول تاني." : "محتاج مراجعة — ارجع للشرح في الملف وحاول تاني.";
+  $("res-line").innerHTML = "أجبت صح على <b>" + score + "</b> من <b>" + total + "</b> سؤال<br>" + msg;
+  let rows = "<tr><th>المستوى</th><th>صح</th><th>من</th></tr>";
+  const agg = {easy:{t:0,c:0}, med:{t:0,c:0}, hard:{t:0,c:0}};
+  results.forEach(r=>{ const q = QUESTIONS.find(x=>x.id===r.id); if(!q) return; agg[q.level].t++; if(r.ok) agg[q.level].c++; });
+  ["easy","med","hard"].forEach(l=>{ if(agg[l].t) rows += "<tr><td>"+LVL[l]+"</td><td>"+agg[l].c+"</td><td>"+agg[l].t+"</td></tr>"; });
+  $("res-table").innerHTML = rows;
+}
+$("btn-retry").addEventListener("click", ()=>startQuiz(false));
+$("btn-home").addEventListener("click", ()=>{
+  $("results").classList.add("hidden"); $("home").classList.remove("hidden"); refreshHome();
+
+/* O.Nursing — QR-only protection: block copying, right-click, printing */
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("copy", function(e){ e.preventDefault(); });
+document.addEventListener("cut", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && ["c","x","u","s","p","a"].indexOf(e.key.toLowerCase()) !== -1){ e.preventDefault(); }
+});
+});
+refreshHome();
+</script>
+</body>
+</html>
