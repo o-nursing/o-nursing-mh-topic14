@@ -410,7 +410,17 @@ document.addEventListener('DOMContentLoaded',function(){
     b.classList.add('on'); document.getElementById('tq-custom').value=''; });});
 });
 </script>
-</head>
+<style>
+#flashcard .fc-front{padding:0;display:flex;justify-content:flex-start;align-items:stretch;text-align:left;background:#fff;border-radius:15px;overflow:auto}
+#flashcard #fc-qnum{margin:0;background:#682039;color:white;border-bottom:4px solid #c5a05c;direction:rtl;font:bold 17px Tahoma;padding:19px;text-align:right}
+#flashcard #fc-qtitle{font:bold 24px/1.45 Georgia;color:#292339;padding:32px 24px 10px;overflow-wrap:anywhere}
+#flashcard .tap-hint{align-self:flex-start;margin:14px 20px;background:#77253e;color:#fff;border:none;font:16px Tahoma;border-radius:9px;padding:12px 17px;cursor:pointer}
+#flashcard #fc-src{order:4;margin:8px 18px 18px;text-align:right}
+#flashcard .ans-box p,.written p{font:17px/1.65 Arial;white-space:pre-line}
+#flashcard .ans-box p[dir=rtl]{border-top:1px solid #d7b772;padding-top:10px;text-align:right}
+.written{margin:12px auto;padding:14px;background:#fffaf4;border:1px solid #dbc7ab;border-radius:12px;color:#422e36;max-width:960px}
+.written summary{cursor:pointer;color:#76213b;font:bold 16px/1.6 Arial}.written details{padding:12px;border-top:1px solid #dccca9}.written p{color:#302d34}
+</style></head>
 <body>
 
 <div class="bg-pulse">
@@ -452,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <!-- =============== HOME =============== -->
   <section id="screen-home" class="screen active">
     <div class="wrap">
-      <div id="home" class="home-layout">
+      <details class="written"><summary>إجابات المقالي في المذكرة ‌ · ‌ ص 108 ‌ · ‌ س١٣ وس١٤</summary><details dir="ltr"><summary>13. Define anxiety disorders and list the four types mentioned in the lecture.</summary><p>The lecture describes persistent dread, apprehension or uneasiness. It covers generalized anxiety disorder, panic disorder, phobia and post-traumatic stress disorder.</p><small>Memo pp. 103-104</small></details><details dir="ltr"><summary>14. List the risk factors for anxiety disorders.</summary><p>The lecture lists gender, age, drug misuse, family history, severe physical illness and stressful life events.</p><small>Memo pp. 106</small></details></details><div id="home" class="home-layout">
       <aside class="tq-side" id="tq-side">
         <span class="sel-count" id="sel-count">4 أقسام محددة</span>
         <div class="tq-group"><div class="tq-label">نوع الاختبار</div>
@@ -638,10 +648,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="qnum" id="fc-qnum">Q1</div>
             <div class="qtitle" id="fc-qtitle">Question</div>
             <div class="fc-src" id="fc-src"></div>
-            <div class="tap-hint">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M4 10a8 8 0 0114-5M20 14a8 8 0 01-14 5"/></svg>
-              دوس على الكارت عشان تشوف الإجابة
-            </div>
+            <button type="button" class="tap-hint">اعرض الإجابة</button>
           </div>
           <div class="fc-face fc-back" id="fc-answer"></div>
         </div>
@@ -833,8 +840,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Recall the exact definition of anxiety disorders.",
-  "explain": "التعريف: مشاعر مستمرة وطويلة من الرهبة والخوف وعدم الارتياح.",
-  "src": "Transferred from the memo — Topic 14 question page (Q8)"
+  "explain": "Persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q9",
@@ -849,8 +856,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Recall the duration stated in the course book for GAD.",
-  "explain": "حسب كتاب المقرر: القلق العام بيستمر أكتر من 3 أسابيع — دي مدة الكتاب للامتحان، مش معايير تشخيص حديثة.",
-  "src": "Transferred from the memo — Topic 14 question page (Q9)"
+  "explain": "A generalized and persistent anxiety lasting at least longer than 3 weeks. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q10",
@@ -865,8 +872,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Recall the minimum number of attacks and the period in the course book.",
-  "explain": "حسب كتاب المقرر: على الأقل 3 نوبات هلع خلال 3 أسابيع — دي أرقام الكتاب للامتحان.",
-  "src": "Transferred from the memo — Topic 14 question page (Q10)"
+  "explain": "Recurrent and severe panic attacks that occur unpredictably (a minimum of three panic attacks over a 3-week period). (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q11",
@@ -881,8 +888,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Phobia is tied to specific situations, not to everything.",
-  "explain": "الرهاب خوف بيتحول لهلع في مواقف معينة: أماكن أو حاجات أو حيوانات أو مرتفعات أو أماكن مغلقة أو مفتوحة.",
-  "src": "Transferred from the memo — Topic 14 question page (Q11)"
+  "explain": "A fear that can become panic in specific situations, such as certain places, objects, animals, at heights, and in closed or open spaces. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q12",
@@ -897,8 +904,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Recall the minimum duration stated for PTSD symptoms.",
-  "explain": "أعراض ما بعد الصدمة لازم تكون استمرت أكتر من شهر.",
-  "src": "Transferred from the memo — Topic 14 question page (Q12)"
+  "explain": "The individual may have difficulty sleeping, feel irritable and may also have difficulty concentrating (the symptoms must have lasted for more than 1 month). (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q13",
@@ -913,8 +920,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Separate the physical symptoms from the cognitive ones.",
-  "explain": "الخفقان عرض جسدي؛ ضعف التركيز والأفكار المتكررة واليقظة الزايدة أعراض معرفية.",
-  "src": "Transferred from the memo — Topic 14 question page (Q13)"
+  "explain": "Palpitations (Memo p.104 | PDF p.105)",
+  "src": "Memo p.104 | PDF p.105"
  },
  {
   "id": "T14-MCQ-Q16",
@@ -929,8 +936,8 @@ const QUESTIONS = [
   ],
   "correct": 3,
   "hint": "Pathological dread of a specific stimulus has one name.",
-  "explain": "الرهبة المرضية من منبه أو موقف معين هي تعريف الرهاب (Phobia).",
-  "src": "Transferred from the memo — Topic 14 question page (Q16)"
+  "explain": "Phobia (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-MCQ-Q17",
@@ -946,7 +953,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Match each phobia name to its place: open, high, closed.",
   "explain": "Agoraphobia يعني رهبة الأماكن المفتوحة.",
-  "src": "Transferred from the memo — Topic 14 question page (Q17)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-MCQ-Q18",
@@ -962,7 +969,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Match each phobia name to its place: open, high, closed.",
   "explain": "رهبة المرتفعات اسمها Acrophobia.",
-  "src": "Transferred from the memo — Topic 14 question page (Q18)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-TF-Q22",
@@ -971,8 +978,8 @@ const QUESTIONS = [
   "q": "Drug misuse can heighten anxiety states.",
   "correct": true,
   "hint": "Check the risk factors list.",
-  "explain": "صح — سوء استخدام الأدوية والمخدرات ممكن يزيد حدة القلق، وهو من عوامل الخطر.",
-  "src": "Transferred from the memo — Topic 14 question page (Q22)"
+  "explain": "Drug misuse – can heighten anxiety states (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-TF-Q23",
@@ -982,7 +989,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Check the other recommended approaches.",
   "explain": "صح — المساعدة الذاتية الموجهة وتمارين التنفس من الأساليب الموصى بيها.",
-  "src": "Transferred from the memo — Topic 14 question page (Q23)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-TF-Q24",
@@ -992,7 +999,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Phobia has a specific object or situation.",
   "explain": "غلط — الرهاب خوف من مواقف أو حاجات معينة، مش خوف من المجهول.",
-  "src": "Transferred from the memo — Topic 14 question page (Q24)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "L-T14-Written-Q26",
@@ -1002,7 +1009,7 @@ const QUESTIONS = [
   "model": "Cognitive: fear and worry, increased vigilance, poor concentration, ruminating thoughts and compulsions. Behavioral: irritability and restlessness, hyperactivity, outbursts of anger. Physical: physical tension, palpitations, abdominal discomfort and nausea, hot flushes, sleeping difficulties.",
   "hint": "Group the twelve clinical features into cognitive, behavioral and physical.",
   "explain": "Cognitive: fear and worry, increased vigilance, poor concentration, ruminating thoughts and compulsions. Behavioral: irritability and restlessness, hyperactivity, outbursts of anger. Physical: physical tension, palpitations, abdominal discomfort and nausea, hot flushes, sleeping difficulties.",
-  "src": "Transferred from the memo — Topic 14 question page (Q26)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "L-T14-Written-Q28",
@@ -1012,7 +1019,7 @@ const QUESTIONS = [
   "model": "Treatment guidelines recommend: cognitive behavioral therapy, medication such as selective serotonin reuptake inhibitors (SSRIs), group therapy, mindfulness approaches, and breathing and relaxation exercises.",
   "hint": "List only the guideline-recommended treatments, not the other approaches.",
   "explain": "Treatment guidelines recommend: cognitive behavioral therapy, medication such as selective serotonin reuptake inhibitors (SSRIs), group therapy, mindfulness approaches, and breathing and relaxation exercises.",
-  "src": "Transferred from the memo — Topic 14 question page (Q28)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "L-T14-Written-Q29",
@@ -1022,7 +1029,7 @@ const QUESTIONS = [
   "model": "Other recommended approaches: behavioral therapy, interpersonal therapy, psychodynamic therapy, guided self-help, identifying, challenging and replacing negative thoughts, motivational interviewing, graded exposure and response prevention, and desensitization.",
   "hint": "List the other recommended approaches, separate from the guideline treatments.",
   "explain": "Other recommended approaches: behavioral therapy, interpersonal therapy, psychodynamic therapy, guided self-help, identifying, challenging and replacing negative thoughts, motivational interviewing, graded exposure and response prevention, and desensitization.",
-  "src": "Transferred from the memo — Topic 14 question page (Q29)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "L-T14-Written-Q30",
@@ -1032,7 +1039,7 @@ const QUESTIONS = [
   "model": "Types of phobia named in the lecture: agoraphobia (dread of open places), acrophobia (dread of high places), claustrophobia (dread of closed places), and social phobia.",
   "hint": "Recall the phobia names matched to open, high and closed places, plus social phobia.",
   "explain": "Types of phobia named in the lecture: agoraphobia (dread of open places), acrophobia (dread of high places), claustrophobia (dread of closed places), and social phobia.",
-  "src": "Transferred from the memo — Topic 14 question page (Q30)"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-01",
@@ -1047,8 +1054,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Think about whether a real danger must be present.",
-  "explain": "القلق بيستمر حتى من غير خطر واضح — دي نقطة التعريف الأساسية.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "Persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-02",
@@ -1063,8 +1070,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the four listed types.",
-  "explain": "القلق العام واحد من الأنواع الأربعة المذكورة في الكتاب.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "Generalized Anxiety Disorder (GAD) (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-03",
@@ -1079,8 +1086,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Think about whether the attacks can be predicted.",
-  "explain": "نوبات الهلع بتحصل من غير ما تتوقع.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "Recurrent and severe panic attacks that occur unpredictably (a minimum of three panic attacks over a 3-week period). (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-04",
@@ -1095,8 +1102,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Recall what kind of event comes before PTSD.",
-  "explain": "ما بعد الصدمة استجابة خوف لأحداث مهددة أو كارثية، وبتخلي الشخص يتجنب مواقف معينة.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "A fearful response to threatening and/or catastrophic events, leads to avoiding certain situations. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-05",
@@ -1112,7 +1119,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Think about avoidance after a catastrophic event.",
   "explain": "الشخص بيتجنب مواقف معينة مرتبطة بالحدث الصادم.",
-  "src": "v5 p.132 — 1. Definition"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-06",
@@ -1128,7 +1135,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Recall the three difficulties named with PTSD.",
   "explain": "صعوبة النوم والعصبية وصعوبة التركيز من وصف ما بعد الصدمة في الكتاب.",
-  "src": "v5 p.132 — 1. Definition"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-07",
@@ -1143,8 +1150,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Specific situations are the key word.",
-  "explain": "الرهاب مرتبط بمواقف معينة زي المرتفعات والأماكن المغلقة أو المفتوحة.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "A fear that can become panic in specific situations, such as certain places, objects, animals, at heights, and in closed or open spaces. (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-08",
@@ -1159,8 +1166,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Cognitive means related to thinking and attention.",
-  "explain": "ضعف التركيز عرض معرفي؛ الباقي أعراض جسدية.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Poor concentration (Memo p.104 | PDF p.105)",
+  "src": "Memo p.104 | PDF p.105"
  },
  {
   "id": "T14-GEN-09",
@@ -1175,8 +1182,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Behavioral means what the person does.",
-  "explain": "نوبات الغضب عرض سلوكي؛ الباقي جسدي.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Outbursts of anger (Memo p.104 | PDF p.105)",
+  "src": "Memo p.104 | PDF p.105"
  },
  {
   "id": "T14-GEN-10",
@@ -1191,8 +1198,8 @@ const QUESTIONS = [
   ],
   "correct": 2,
   "hint": "Physical means felt in the body.",
-  "explain": "التوتر الجسدي (شد العضلات) عرض جسدي؛ الباقي معرفي.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Physical tension (Memo p.104 | PDF p.105)",
+  "src": "Memo p.104 | PDF p.105"
  },
  {
   "id": "T14-GEN-11",
@@ -1208,7 +1215,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Vigilance is about watching for danger.",
   "explain": "اليقظة الزايدة انتباه مبالغ فيه لأي خطر.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-12",
@@ -1224,7 +1231,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Ruminating means going over the same thoughts again.",
   "explain": "الأفكار المتكررة الملحّة من الأعراض المعرفية.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-13",
@@ -1239,8 +1246,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the physical list.",
-  "explain": "هبّات السخونة من الأعراض الجسدية المذكورة.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Hot flushes (Memo p.104 | PDF p.105)",
+  "src": "Memo p.104 | PDF p.105"
  },
  {
   "id": "T14-GEN-14",
@@ -1255,8 +1262,8 @@ const QUESTIONS = [
   ],
   "correct": 1,
   "hint": "Felt in the body means physical.",
-  "explain": "عدم راحة البطن والغثيان أعراض جسدية.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Individuals experience a range of cognitive, behavioral and physical symptoms depending on the condition: (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-15",
@@ -1272,7 +1279,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Group by thinking, doing, or body.",
   "explain": "العصبية وعدم الراحة من المجموعة السلوكية في شرح المذكرة.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-16",
@@ -1288,7 +1295,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Recall the three-group explanation.",
   "explain": "مشاكل النوم اتحطت مع الأعراض الجسدية في تقسيمة الشرح.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-17",
@@ -1304,7 +1311,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Think about the safety warning on this page.",
   "explain": "مكان الألم لوحده ما يفرقش بأمان بين الهلع ومشكلة قلبية؛ ألم الصدر الحاد يحتاج تقييم عاجل.",
-  "src": "v5 p.134 — Heart Attack vs Anxiety Attack"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-18",
@@ -1319,8 +1326,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the age risk factor.",
-  "explain": "السن: منتشر أكتر عند الشباب ومتوسطي العمر.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "explain": "Age – more common in younger and middle-aged adults (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-19",
@@ -1335,8 +1342,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the six risk factors.",
-  "explain": "التاريخ العائلي من عوامل الخطر المذكورة.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "explain": "Family history (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-20",
@@ -1352,7 +1359,7 @@ const QUESTIONS = [
   "correct": 1,
   "hint": "Check which list severe physical illness belongs to.",
   "explain": "المرض الجسدي الشديد من عوامل خطر اضطرابات القلق.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-21",
@@ -1367,8 +1374,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the life events examples.",
-  "explain": "أحداث الحياة زي الإساءة في الطفولة وفقدان الشغل وفقدان أحد الوالدين.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "explain": "Life events such as childhood abuse, loss of employment, parental loss, excessive demands or high expectations (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-22",
@@ -1384,7 +1391,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "They sit inside the life-events risk factor.",
   "explain": "المطالب الكتير والتوقعات العالية من أحداث الحياة المذكورة كعامل خطر.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-23",
@@ -1399,8 +1406,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the guideline list, not the other approaches.",
-  "explain": "العلاج المعرفي السلوكي على رأس توصيات العلاج.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Cognitive behavioral therapy (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-24",
@@ -1415,8 +1422,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Recall the medication named with the guidelines.",
-  "explain": "الأدوية المذكورة هي SSRIs.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Medication such as selective serotonin reuptake inhibitors (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-25",
@@ -1432,7 +1439,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Check which column they sit in.",
   "explain": "العلاج الجماعي وأساليب اليقظة الذهنية من توصيات العلاج.",
-  "src": "v5 p.135 — 4. Management"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-26",
@@ -1448,7 +1455,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "They are skills the patient learns.",
   "explain": "تمارين التنفس والاسترخاء من توصيات العلاج.",
-  "src": "v5 p.135 — 4. Management"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-27",
@@ -1464,7 +1471,7 @@ const QUESTIONS = [
   "correct": 0,
   "hint": "Graded means step by step.",
   "explain": "التعرض المتدرج: تقابل الموقف اللي بيخوفك خطوة خطوة لحد ما الخوف يقل.",
-  "src": "v5 p.135 — 4. Management"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-28",
@@ -1479,8 +1486,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Check which column this approach sits in.",
-  "explain": "تحديد الأفكار السلبية وتحديها واستبدالها من الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Other recommended approaches (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-29",
@@ -1495,8 +1502,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Check which column this approach sits in.",
-  "explain": "المقابلة التحفيزية من الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Other recommended approaches (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-30",
@@ -1511,8 +1518,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "They are approaches, not symptoms.",
-  "explain": "إزالة الحساسية والتعرض المتدرج ومنع الاستجابة من الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Other recommended approaches (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-31",
@@ -1527,8 +1534,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Check which column these therapies sit in.",
-  "explain": "العلاجات السلوكية وبين الأشخاص والديناميكية من الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "explain": "Other recommended approaches (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-32",
@@ -1543,8 +1550,8 @@ const QUESTIONS = [
   ],
   "correct": 0,
   "hint": "Group the three symptoms together.",
-  "explain": "الخفقان وهبّات السخونة والغثيان كلها أعراض جسدية.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "explain": "Individuals experience a range of cognitive, behavioral and physical symptoms depending on the condition: (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-33",
@@ -1554,7 +1561,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Think about when anxiety becomes a disorder.",
   "explain": "صح — القلق إحساس طبيعي، والمشكلة لما يستمر من غير خطر حقيقي ويأثر على الحياة.",
-  "src": "v5 p.132 — 1. Definition"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-34",
@@ -1564,7 +1571,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Count the listed types against the stated number.",
   "explain": "صح — الكتاب قال ثلاثة أنواع لكنه سرد أربعة بنود: قلق عام، هلع، رهاب، ما بعد الصدمة.",
-  "src": "v5 p.132 — 1. Definition"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-35",
@@ -1573,8 +1580,8 @@ const QUESTIONS = [
   "q": "Panic attacks in Panic Disorder are severe and recurrent.",
   "correct": true,
   "hint": "Recall the Panic Disorder description.",
-  "explain": "صح — نوبات هلع متكررة وشديدة.",
-  "src": "v5 p.132 — 1. Definition"
+  "explain": "Recurrent and severe panic attacks that occur unpredictably (a minimum of three panic attacks over a 3-week period). (Memo p.103 | PDF p.104)",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-GEN-36",
@@ -1584,7 +1591,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Specific situations are the key word.",
   "explain": "غلط — الرهاب خوف من مواقف معينة، مش أي موقف.",
-  "src": "v5 p.132 — 1. Definition"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-37",
@@ -1594,7 +1601,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the twelve features.",
   "explain": "صح — فرط النشاط من الأعراض المذكورة.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-38",
@@ -1604,7 +1611,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Group by thinking, doing, or body.",
   "explain": "غلط — ضعف التركيز عرض معرفي.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-39",
@@ -1614,7 +1621,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the gender risk factor.",
   "explain": "صح — الجنس: منتشر أكتر عند الستات.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-40",
@@ -1623,8 +1630,8 @@ const QUESTIONS = [
   "q": "Drug misuse can heighten anxiety states.",
   "correct": true,
   "hint": "Recall the drug misuse risk factor.",
-  "explain": "صح — سوء استخدام الأدوية والمخدرات ممكن يزيد حدة القلق.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "explain": "Drug misuse – can heighten anxiety states (Memo p.106 | PDF p.107)",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-GEN-41",
@@ -1634,7 +1641,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Recall the life events examples.",
   "explain": "صح — فقدان الشغل وفقدان أحد الوالدين من أحداث الحياة المذكورة.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-42",
@@ -1644,7 +1651,7 @@ const QUESTIONS = [
   "correct": true,
   "hint": "Check which column guided self-help sits in.",
   "explain": "صح — المساعدة الذاتية الموجهة من الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-43",
@@ -1654,7 +1661,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Recall the two directions of treatment.",
   "explain": "غلط — العلاج بيجمع علاج معرفي سلوكي وأدوية ومهارات عملية زي التنفس والتعرض المتدرج.",
-  "src": "v5 p.135 — 4. Management"
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-GEN-44",
@@ -1664,7 +1671,7 @@ const QUESTIONS = [
   "correct": false,
   "hint": "Think about the safety warning on this page.",
   "explain": "غلط — مكان الألم لوحده ما يفرقش بأمان؛ ألم الصدر الحاد يحتاج تقييم طبي عاجل.",
-  "src": "v5 p.134 — Heart Attack vs Anxiety Attack"
+  "src": "Memo pp.103-107 | Topic 14"
  }
 ];
 const AM_MCQ = [];
@@ -1672,152 +1679,152 @@ const AM_QA = [
  {
   "id": "T14-CARD-01",
   "q": "What is the definition of anxiety disorders?",
-  "a": "Persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger. — مشاعر رهبة وخوف مستمرة من غير خطر واضح.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Persistent and enduring feelings of dread, apprehension or uneasiness even when there is no recognizable danger.\nمشاعر رهبة وخوف مستمرة من غير خطر واضح.",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-CARD-02",
   "q": "What are the four types of anxiety disorders listed in the lecture?",
-  "a": "Generalized Anxiety Disorder, Panic Disorder, Phobia, and Post-Traumatic Stress Disorder. ⚠ The book text says three main types but lists four. — الكتاب قال ثلاثة وسرد أربعة.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Generalized Anxiety Disorder, Panic Disorder, Phobia, and Post-Traumatic Stress Disorder. ⚠ The book text says three main types but lists four.\nالكتاب قال ثلاثة وسرد أربعة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-03",
   "q": "How long does GAD last according to the course book?",
-  "a": "A generalized and persistent anxiety lasting at least longer than 3 weeks (course-book duration for the exam, not modern diagnostic criteria). — أكتر من 3 أسابيع حسب كتاب المقرر.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "A generalized and persistent anxiety lasting at least longer than 3 weeks (course-book duration for the exam, not modern diagnostic criteria).\nأكتر من 3 أسابيع حسب كتاب المقرر.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-04",
   "q": "What defines Panic Disorder in the course book?",
-  "a": "Recurrent and severe panic attacks that occur unpredictably — a minimum of three panic attacks over a 3-week period (course-book figures). — 3 نوبات على الأقل في 3 أسابيع حسب الكتاب.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Recurrent and severe panic attacks that occur unpredictably — a minimum of three panic attacks over a 3-week period (course-book figures). — 3\nنوبات على الأقل في 3 أسابيع حسب الكتاب.",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-CARD-05",
   "q": "What is a phobia?",
-  "a": "A fear that can become panic in specific situations, such as certain places, objects, animals, at heights, and in closed or open spaces. — خوف من مواقف معينة ممكن يتحول لهلع.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "A fear that can become panic in specific situations, such as certain places, objects, animals, at heights, and in closed or open spaces.\nخوف من مواقف معينة ممكن يتحول لهلع.",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-CARD-06",
   "q": "What is PTSD?",
-  "a": "A fearful response to threatening and/or catastrophic events, leading to avoiding certain situations; symptoms must have lasted more than 1 month. — استجابة خوف لحدث صادم، والأعراض أكتر من شهر.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "A fearful response to threatening and/or catastrophic events, leading to avoiding certain situations; symptoms must have lasted more than 1 month.\nاستجابة خوف لحدث صادم، والأعراض أكتر من شهر.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-07",
   "q": "Which difficulties are named with PTSD?",
-  "a": "Difficulty sleeping, irritability, and difficulty concentrating. — صعوبة نوم وعصبية وضعف تركيز.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Difficulty sleeping, irritability, and difficulty concentrating.\nصعوبة نوم وعصبية وضعف تركيز.",
+  "src": "Memo p.103 | PDF p.104"
  },
  {
   "id": "T14-CARD-08",
   "q": "What are the cognitive symptoms of anxiety?",
-  "a": "Fear and worry, increased vigilance, poor concentration, ruminating thoughts and compulsions. — أعراض التفكير والانتباه.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "a": "Fear and worry, increased vigilance, poor concentration, ruminating thoughts and compulsions.\nأعراض التفكير والانتباه.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-09",
   "q": "What are the behavioral symptoms of anxiety?",
-  "a": "Irritability and restlessness, hyperactivity, outbursts of anger. — أعراض السلوك.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "a": "Irritability and restlessness, hyperactivity, outbursts of anger.\nأعراض السلوك.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-10",
   "q": "What are the physical symptoms of anxiety?",
-  "a": "Physical tension, palpitations, abdominal discomfort and nausea, hot flushes, sleeping difficulties. — أعراض الجسم.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "a": "Physical tension, palpitations, abdominal discomfort and nausea, hot flushes, sleeping difficulties.\nأعراض الجسم.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-11",
   "q": "⚠ Trap: is palpitations a cognitive symptom?",
-  "a": "No — palpitations is a physical symptom; poor concentration, ruminating thoughts and increased vigilance are cognitive. — الخفقان جسدي مش معرفي.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "a": "No — palpitations is a physical symptom; poor concentration, ruminating thoughts and increased vigilance are cognitive.\nالخفقان جسدي مش معرفي.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-12",
   "q": "⚠ Trap: can chest-pain location separate panic from a heart problem?",
-  "a": "No — pain location alone cannot safely separate them; acute chest pain needs urgent medical assessment. — ألم الصدر الحاد يحتاج تقييم عاجل.",
-  "src": "v5 p.134 — Heart Attack vs Anxiety Attack"
+  "a": "No — pain location alone cannot safely separate them; acute chest pain needs urgent medical assessment.\nألم الصدر الحاد يحتاج تقييم عاجل.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-13",
   "q": "What are the risk factors for anxiety disorders?",
-  "a": "Gender (more common in women), age (younger and middle-aged adults), drug misuse, family history, severe physical illness, and life events. — ست عوامل خطر.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "a": "Gender (more common in women), age (younger and middle-aged adults), drug misuse, family history, severe physical illness, and life events.\nست عوامل خطر.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-14",
   "q": "Which life events increase anxiety risk?",
-  "a": "Childhood abuse, loss of employment, parental loss, excessive demands or high expectations. — أحداث الحياة المذكورة.",
-  "src": "v5 p.135 — 3. Risk Factors"
+  "a": "Childhood abuse, loss of employment, parental loss, excessive demands or high expectations.\nأحداث الحياة المذكورة.",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-CARD-15",
   "q": "What treatments do the guidelines recommend for anxiety?",
-  "a": "Cognitive behavioral therapy, SSRIs, group therapy, mindfulness approaches, breathing and relaxation exercises. — توصيات العلاج الخمسة.",
-  "src": "v5 p.135 — 4. Management"
+  "a": "Cognitive behavioral therapy, SSRIs, group therapy, mindfulness approaches, breathing and relaxation exercises.\nتوصيات العلاج الخمسة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-16",
   "q": "What are the other recommended approaches for anxiety?",
-  "a": "Behavioral, interpersonal and psychodynamic therapy, guided self-help, challenging negative thoughts, motivational interviewing, graded exposure and response prevention, desensitization. — الأساليب التانية الموصى بيها.",
-  "src": "v5 p.135 — 4. Management"
+  "a": "Behavioral, interpersonal and psychodynamic therapy, guided self-help, challenging negative thoughts, motivational interviewing, graded exposure and response prevention, desensitization.\nالأساليب التانية الموصى بيها.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-17",
   "q": "What is graded exposure?",
-  "a": "Facing the feared situation step by step until the fear decreases, instead of escaping it. — مواجهة الموقف خطوة خطوة.",
-  "src": "v5 p.135 — 4. Management"
+  "a": "Facing the feared situation step by step until the fear decreases, instead of escaping it.\nمواجهة الموقف خطوة خطوة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-18",
   "q": "What does agoraphobia mean?",
-  "a": "Dread of open places. ⚠ Not high places — that is acrophobia. — رهبة الأماكن المفتوحة.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Dread of open places. ⚠ Not high places — that is acrophobia.\nرهبة الأماكن المفتوحة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-19",
   "q": "What does acrophobia mean?",
-  "a": "Dread of high places. ⚠ Not open places — that is agoraphobia. — رهبة المرتفعات.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Dread of high places. ⚠ Not open places — that is agoraphobia.\nرهبة المرتفعات.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-20",
   "q": "What does claustrophobia mean?",
-  "a": "Dread of closed places. — رهبة الأماكن المغلقة.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "Dread of closed places.\nرهبة الأماكن المغلقة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-21",
   "q": "⚠ Trap: is phobia fear of the unknown?",
-  "a": "No — phobia is pathological dread of a specific stimulus or situation. — الرهاب من موقف معين مش من المجهول.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "No — phobia is pathological dread of a specific stimulus or situation.\nالرهاب من موقف معين مش من المجهول.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-22",
   "q": "When does normal anxiety become a disorder?",
-  "a": "When dread continues without a real danger and starts to affect the person's life. — لما يستمر ويأثر على الحياة.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "When dread continues without a real danger and starts to affect the person's life.\nلما يستمر ويأثر على الحياة.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-23",
   "q": "Which medication class is recommended for anxiety disorders?",
-  "a": "Selective serotonin reuptake inhibitors (SSRIs). — أدوية SSRIs.",
-  "src": "v5 p.135 — 4. Management"
+  "a": "Selective serotonin reuptake inhibitors (SSRIs).\nأدوية SSRIs.",
+  "src": "Memo p.106 | PDF p.107"
  },
  {
   "id": "T14-CARD-24",
   "q": "What should you look for in an anxious patient?",
-  "a": "Symptoms from all three groups — cognitive, behavioral and physical — not one group only. — دوّر على التلات مجموعات.",
-  "src": "v5 p.133 — 2. Clinical Features"
+  "a": "Symptoms from all three groups — cognitive, behavioral and physical — not one group only.\nدوّر على التلات مجموعات.",
+  "src": "Memo pp.103-107 | Topic 14"
  },
  {
   "id": "T14-CARD-25",
   "q": "⚠ Trap: are the book durations modern diagnostic criteria?",
-  "a": "No — 3 weeks for GAD/panic and 1 month for PTSD are the course-book figures for the exam, not sufficient modern criteria on their own. — مدد الكتاب للامتحان.",
-  "src": "v5 p.132 — 1. Definition"
+  "a": "No — 3 weeks for GAD/panic and 1 month for PTSD are the course-book figures for the exam, not sufficient modern criteria on their own.\nمدد الكتاب للامتحان.",
+  "src": "Memo pp.103-107 | Topic 14"
  }
 ];
 
@@ -1892,7 +1899,7 @@ const ROUNDS_DATA = {"module":1,"groups":[]};
 const FC_SECTIONS = [
   {name:"Define / Short notes", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="D").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"Define / Short notes", src:q.src, special:false}))},
   {name:"List / Enumerate", cards: QUESTIONS.filter(q=>q.type==="written" && q.id[0]==="L").map(q=>({id:q.id, q:q.q, qHtml:esc(q.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة النموذجية</div><p style="white-space:pre-line;">'+esc(q.model)+'</p></div>', sec:"List / Enumerate", src:q.src, special:false}))},
-  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p></div>', sec:"Flashcards", src:item.src, special:true}))},
+  {name:"Flashcards", cards: AM_QA.map(item=>({id:item.id, q:item.q, qHtml:esc(item.q), aHtml:'<div class="ans-box"><div class="ans-label">✅ الإجابة</div><p style="white-space:pre-line;">'+esc(item.a)+'</p>'+(item.badge?'<div dir=rtl style="color:#76213b;background:#faf1de;padding:8px;font-size:13px">'+esc(item.badge)+'</div>':'')+'</div>', sec:"Flashcards", src:item.src, special:true}))},
 ];;
 const allFcCards = [];
 FC_SECTIONS.forEach((sec, si) => sec.cards.forEach(c => allFcCards.push({...c, secIdx: si})));
@@ -2128,10 +2135,16 @@ function renderFcCard(){
   fcFlipped = false;
   $('flashcard').classList.remove('flipped');
   $('mark-row').classList.add('hidden');
-  $('fc-qnum').textContent = c.id.toUpperCase();
+  $('fc-qnum').textContent = 'الباب 14   •   ' + (fcIdx+1) + ' من ' + fcQueue.length;
   $('fc-qtitle').innerHTML = c.qHtml;
   $('fc-src').innerHTML = srcTag(c.src, c.special);
   $('fc-answer').innerHTML = c.aHtml;
+ const studyAnswer = $('fc-answer').querySelector('p');
+ if(c.special && studyAnswer && studyAnswer.textContent.includes('\n')){
+ const [english,...rest] = studyAnswer.textContent.split('\n');
+ studyAnswer.textContent=english;studyAnswer.dir='ltr';
+ const extra=document.createElement('p');extra.dir='rtl';extra.textContent=rest.join(' ');studyAnswer.after(extra);
+ }
   $('card-sec').textContent = c.sec;
   $('card-ext').classList.add('hidden');
   $('card-review').classList.toggle('hidden', !reviewIds.has(c.id));
